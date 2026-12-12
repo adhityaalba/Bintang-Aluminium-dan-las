@@ -1,0 +1,114 @@
+.process {
+  background: var(--navy-800);
+  color: var(--on-dark);
+  background-image:
+    linear-gradient(rgba(243, 245, 251, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 245, 251, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.kicker {
+  color: var(--on-dark-muted);
+}
+
+.track {
+  position: relative;
+}
+
+.rule {
+  display: none;
+  width: 100%;
+  height: 12px;
+  margin-bottom: var(--space-5);
+  stroke: var(--red-600);
+  stroke-width: 1.5;
+  fill: none;
+  overflow: visible;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  counter-reset: step;
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .rule {
+    display: block;
+  }
+
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.ticket {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--alu-100);
+  color: var(--ink);
+  /* perforated top edge like a tear-off work order */
+  -webkit-mask:
+    radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
+  mask:
+    radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .ticket:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.ticketHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed var(--alu-400);
+  color: var(--text-muted);
+}
+
+.no {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: var(--fw-medium);
+  color: var(--red-600);
+  line-height: 1;
+}
+
+.title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-heading);
+  color: var(--navy-800);
+}
+
+.desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+  .ticket {
+    padding: var(--space-4);
+  }
+}

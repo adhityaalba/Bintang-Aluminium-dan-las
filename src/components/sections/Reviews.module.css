@@ -1,0 +1,91 @@
+.grid {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+
+  .head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.stars {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.star {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.note {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card {
+  position: relative;
+  padding: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy-700);
+}
+
+.card:nth-child(2) {
+  margin-left: clamp(0rem, -1rem + 4vw, 3rem);
+}
+
+.card:nth-child(3) {
+  margin-left: clamp(0rem, -2rem + 8vw, 6rem);
+}
+
+.quote p {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.4;
+  font-weight: var(--fw-medium);
+  color: var(--navy-800);
+  text-wrap: pretty;
+}
+
+.translation {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--alu-400);
+  font-weight: var(--fw-semibold);
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}

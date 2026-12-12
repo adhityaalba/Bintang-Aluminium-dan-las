@@ -1,0 +1,103 @@
+.head {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.headCopy {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.igBtn {
+  justify-self: start;
+}
+
+@media (min-width: 960px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+}
+
+@media (min-width: 768px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-2);
+  height: 100%;
+  padding: clamp(0.9rem, 0.6rem + 1.2vw, 1.6rem);
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.tileNo {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--red-600);
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+  max-width: 15rem;
+  margin: var(--space-2) auto;
+  color: var(--navy-500);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.tileName {
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-heading);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+  color: var(--navy-800);
+  line-height: 1.2;
+}
+
+.tileCta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--dur-fast);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    background: var(--navy-800);
+  }
+
+  .tile:hover .drawing {
+    color: var(--on-dark-muted);
+    transform: scale(1.04);
+  }
+
+  .tile:hover .drawing :global(g) {
+    stroke: var(--on-dark);
+  }
+
+  .tile:hover .tileName {
+    color: var(--on-dark);
+  }
+
+  .tile:hover .tileCta {
+    color: var(--red-600);
+  }
+}

@@ -1,40 +1,150 @@
+/* ==========================================================
+   Design tokens — "Lembar Ukur Bengkel"
+   Palette from the logo: navy "BA" lettering + red star.
+   ========================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* brand */
+  --navy-900: #0c1650;
+  --navy-800: #111e66;
+  --navy-700: #16267a; /* logo blue */
+  --navy-500: #3a4ca0;
+  --red-600: #d3262d; /* logo star — accents & CTA only */
+  --red-700: #b31e24;
+
+  /* aluminium neutrals */
+  --alu-100: #f7f7f4; /* warm white paper */
+  --alu-200: #eef0f1;
+  --alu-300: #e1e5e9;
+  --alu-400: #c9cfd6;
+  --alu-600: #7c8592;
+  --ink: #0e1525;
+  --ink-soft: #3b4456;
+
+  /* semantic */
+  --bg: var(--alu-100);
+  --surface: #ffffff;
+  --surface-sunk: var(--alu-200);
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --border: var(--alu-400);
+  --hairline: rgba(14, 21, 37, 0.14);
+  --primary: var(--navy-700);
+  --accent: var(--red-600);
+  --on-dark: #f3f5fb;
+  --on-dark-muted: #b9c1dc;
+  --grid-line: rgba(22, 38, 122, 0.07);
+  --whatsapp: #128c4a;
+  --whatsapp-hover: #0e7a40;
+
+  /* type */
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --stretch-display: 118%;
+  --stretch-heading: 108%;
+
+  --fs-hero: clamp(2.6rem, 1.55rem + 4.6vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+  --fs-h3: clamp(1.3rem, 1.18rem + 0.5vw, 1.6rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.6;
+  --ls-label: 0.12em;
+  --ls-heading: -0.015em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 620;
+  --fw-bold: 760;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1.125rem, 0.6rem + 2.4vw, 2.5rem);
+  --container: 78rem;
+
+  /* shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-sheet: 0 1px 0 rgba(14, 21, 37, 0.06), 0 18px 40px -24px rgba(12, 22, 80, 0.35);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-draw: 1400ms;
+
+  --header-h: 4.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
-html,
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -42,8 +152,186 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--navy-700);
+  color: #fff;
+}
+
+/* ---------- shared primitives ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  font-stretch: var(--stretch-heading);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-heading);
+  letter-spacing: -0.005em;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--navy-700);
+  color: #fff;
+  font-weight: var(--fw-semibold);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* blueprint grid paper */
+.paper {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---------- motion (only when JS + motion allowed) ---------- */
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 80ms);
+}
+
+html.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* dimension / drawing strokes draw in when their container is in view */
+html.motion .draw {
+  stroke-dasharray: var(--len, 1);
+  stroke-dashoffset: var(--len, 1);
+  transition: stroke-dashoffset var(--dur-draw) var(--ease-draw);
+  transition-delay: calc(var(--draw-i, 0) * 120ms + 150ms);
+}
+
+html.motion .is-in .draw,
+html.motion .draw.is-in {
+  stroke-dashoffset: 0;
+}
+
+html.motion .dim-label {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(var(--draw-i, 0) * 120ms + 900ms);
+}
+
+html.motion .is-in .dim-label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
+}
+
+/* safety net: if the observer never boots, show everything */
+html.motion.reveal-all [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+html.motion.reveal-all .draw {
+  stroke-dashoffset: 0;
+}
+html.motion.reveal-all .dim-label {
+  opacity: 1;
 }

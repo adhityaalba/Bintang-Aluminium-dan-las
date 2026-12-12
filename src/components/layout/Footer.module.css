@@ -1,0 +1,82 @@
+.footer {
+  background: var(--ink);
+  color: var(--on-dark-muted);
+  padding-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+  /* room for the mobile WhatsApp bar */
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: var(--space-5);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.brand {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 26rem;
+}
+
+.star {
+  width: 4rem;
+  height: auto;
+}
+
+.name {
+  color: #fff;
+  font-weight: var(--fw-bold);
+  font-stretch: var(--stretch-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.tagline {
+  font-size: var(--fs-small);
+}
+
+.col {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.col .label {
+  color: #8790a6;
+  margin-bottom: var(--space-1);
+}
+
+.col a {
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--on-dark);
+  transition: color var(--dur-fast);
+}
+
+.col a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.base {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(243, 245, 251, 0.12);
+  font-size: var(--fs-small);
+}

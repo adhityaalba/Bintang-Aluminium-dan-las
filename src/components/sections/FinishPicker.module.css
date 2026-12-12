@@ -1,0 +1,164 @@
+.finish {
+  background: var(--surface-sunk);
+  border-block: 1px solid var(--hairline);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.options {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.options legend {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.swatch:has(input:checked) {
+  border-color: var(--navy-700);
+  box-shadow: inset 0 0 0 1px var(--navy-700);
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chip {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(14, 21, 37, 0.18);
+}
+
+.swatch[data-key="kayu"] .chip {
+  background-image: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 6px) !important;
+  background-color: #8f6239 !important;
+}
+
+.swatch[data-key="silver"] .chip {
+  background-image: linear-gradient(135deg, #d5d9de, #9aa2ac 55%, #c3c8ce) !important;
+}
+
+.name {
+  font-weight: var(--fw-medium);
+  font-size: 0.95rem;
+}
+
+.note {
+  min-height: 3.2em;
+  color: var(--text-muted);
+}
+
+.note strong {
+  color: var(--ink);
+}
+
+.cta {
+  justify-self: start;
+}
+
+.disclaimer {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* stage */
+.stage {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+}
+
+.wall {
+  aspect-ratio: 5 / 4;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+    #fbfbf9;
+}
+
+.window {
+  width: 82%;
+  height: auto;
+  color: var(--frame);
+}
+
+.window path {
+  transition: stroke var(--dur-slow) var(--ease-out);
+}
+
+.stage[data-finish="putih"] .wall {
+  background-color: #dfe3e8;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+}
+
+.profileBar {
+  flex: 1;
+  height: 0.9rem;
+  background: var(--frame);
+  box-shadow: inset 0 0 0 1px rgba(14, 21, 37, 0.15), inset 0 3px 0 rgba(255, 255, 255, 0.25);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+
+.stage[data-finish="kayu"] .profileBar {
+  background-image: repeating-linear-gradient(95deg, rgba(255, 255, 255, 0.13) 0 2px, transparent 2px 7px);
+}
